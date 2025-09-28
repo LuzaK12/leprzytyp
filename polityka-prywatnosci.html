@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Polityka prywatności</title>
+  <style>
+    :root{
+      --primary: #50207A;   /* główny fiolet */
+      --soft: #D6B9FC;      /* jasny pastel */
+      --accent: #838CE5;    /* akcent niebiesko-fioletowy */
+      --bg: #ffffff;
+      --card: #fcfcff;
+      --text: #1f2937;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      max-width: 800px;
+      width: 100%;
+    }
+
+    h1 {
+      color: var(--primary);
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 10px;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .card-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 15px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .card-header::after {
+      content: '+';
+      position: absolute;
+      right: 20px;
+      font-size: 18px;
+      transition: transform 0.3s ease;
+    }
+
+    .card.active .card-header::after {
+      transform: rotate(45deg);
+    }
+
+    .card-content {
+      max-height: 0;
+      overflow: hidden;
+      padding: 0 15px;
+      background: var(--card);
+      transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+
+    .card.active .card-content {
+      padding: 15px;
+      max-height: 800px; 
+    }
+
+    p {
+      margin-bottom: 10px;
+    }
+
+    .back-home-container {
+      text-align: center;
+      margin: 30px 0;
+    }
+
+    .back-home {
+      display: inline-block;
+      padding: 12px 20px;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 12px;
+      font-weight: 500;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .back-home:hover {
+      background: var(--accent);
+      transform: scale(1.05);
+    }
+
+    /* Responsywność */
+    @media (max-width: 768px) {
+      body {padding: 15px;}
+      .card-header {font-size: 1rem;}
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+
+
+  <h1>Polityka prywatności</h1>
+
+
+  <div class="card">
+    <div class="card-header">1. Informacje ogólne</div>
+    <div class="card-content">
+      <p>Administratorem danych osobowych jest Mateusz N, kontakt: 
+      <a href="mailto:leprzyty@gmail.com">leprzyty@gmail.com</a>.</p>
+      <p>Polityka prywatności określa zasady przetwarzania danych osobowych Klientów korzystających ze sklepu internetowego.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">2. Zakres zbieranych danych</div>
+    <div class="card-content">
+      <p>Zbierane są dane niezbędne do realizacji zamówienia, np. adres e-mail, imię, nazwisko (opcjonalnie) oraz dane do płatności.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">3. Cele przetwarzania danych</div>
+    <div class="card-content">
+      <p>Dane są przetwarzane w celu realizacji zamówienia, obsługi płatności, kontaktu z Klientem i prowadzenia dokumentacji księgowej.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">4. Podstawa prawna przetwarzania</div>
+    <div class="card-content">
+      <p>Podstawą prawną przetwarzania danych jest art. 6 ust. 1 lit. b RODO – przetwarzanie niezbędne do wykonania umowy sprzedaży.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">5. Udostępnianie danych</div>
+    <div class="card-content">
+      <p>Dane mogą być udostępniane podmiotom realizującym płatności i sprzedaż produktów cyfrowych (np. Gumroad). Nie są przekazywane w celach marketingowych.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">6. Czas przechowywania danych</div>
+    <div class="card-content">
+      <p>Dane przechowywane są przez okres niezbędny do realizacji zamówienia oraz w celach księgowych zgodnie z przepisami prawa.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">7. Prawa Klienta</div>
+    <div class="card-content">
+      <p>Klient ma prawo do: dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przeniesienia danych oraz wniesienia sprzeciwu.</p>
+      <p>Kontakt: <a href="mailto:leprzyty@gmail.com">leprzyty@gmail.com</a>.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">8. Bezpieczeństwo danych</div>
+    <div class="card-content">
+      <p>Dane są chronione przed dostępem osób nieupoważnionych oraz zabezpieczone zgodnie z obowiązującymi przepisami.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">9. Postanowienia końcowe</div>
+    <div class="card-content">
+      <p>Administrator może wprowadzać zmiany w Polityce prywatności. Aktualna wersja publikowana jest na stronie sklepu.</p>
+    </div>
+  </div>
+
+
+    <div class="back-home-container">
+    <a href="index.html" class="back-home">Powrót do strony głównej</a>
+  </div>
+
+</div>
+
+<script>
+  const cards = document.querySelectorAll('.card');
+  cards.forEach(card => {
+    card.querySelector('.card-header').addEventListener('click', () => {
+      card.classList.toggle('active');
+    });
+  });
+</script>
+
+</body>
+</html>

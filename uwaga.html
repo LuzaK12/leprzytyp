@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wybierz format</title>
+  <style>
+    :root {
+      --bg: #50207A;       /* fioletowe tło */
+      --accent: #D6B9FC;   /* jasny fiolet przycisk */
+      --accent-2: #838CE5; /* niebieski alert */
+      --text: #ffffff;     /* biały tekst */
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-size: clamp(1rem, 2vw, 1.5rem);
+    }
+
+    .alert-box {
+      background: var(--accent-2);
+      color: var(--text);
+      padding: clamp(1rem, 5vw, 3rem);
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      font-size: clamp(1rem, 4vw, 1.8rem);
+      font-weight: bold;
+      max-width: 90%;
+    }
+
+    .price {
+      margin: 1.5rem 0;
+      font-size: 1.4rem;
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      align-items: baseline;
+      flex-wrap: wrap;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: #D6B9FC;
+    }
+
+    .new-price {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .discount {
+      background: var(--bg);
+      color: #D6B9FC;
+      padding: 0.3rem 0.6rem;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    .alert-box a {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: clamp(0.8rem, 3vw, 1.5rem) clamp(1.2rem, 5vw, 3rem);
+      background: var(--accent);
+      color: var(--bg);
+      text-decoration: none;
+      border-radius: 12px;
+      font-weight: bold;
+      transition: 0.3s;
+      font-size: clamp(1rem, 4vw, 1.4rem);
+    }
+
+    .alert-box a:hover {
+      background: #D6B9FC;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="alert-box">
+    ⚠️ Uwaga! Wybierz odpowiedni format książki.
+    <div class="price">
+      <span class="old-price">19,99 zł</span>
+      <span class="new-price">9,99 zł</span>
+      <span class="discount">-50%</span>
+    </div>
+    <a href="panel-prod.html">Przejdź do panelu produktów</a>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel produktów - LeprzyTy</title>
+  <style>
+  :root {
+  --bg: #50207A;           /* Główne tło strony – ciemny fiolet */
+  --card: #D6B9FC;         /* Tło kart produktów i opinii – jasny fiolet/lawenda */
+  --text: #e5e7eb;         /* Główny kolor tekstu – jasny szary/biały dla kontrastu */
+  --muted: #636fe0;        /* Kolor mniej ważnego tekstu np. opisów, starych cen */
+  --accent: #b175ff;       /* Kolor przycisków, nagłówków – jasny fiolet */
+  --accent-2: #838CE5;     /* Kolor dodatkowy akcentów – niebieskofioletowy, np. hover, nagłówki */
+  --btn-gradient: linear-gradient(135deg, #D6B9FC, #838CE5); 
+                          /* Gradient do przycisków przy hover lub specjalnych akcjach */
+}
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: Arial, sans-serif; line-height:1.6; background: var(--bg); color: var(--text); }
+
+    header {
+      background: var(--bg);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--accent-2);
+    }
+    .logo { font-size:2rem; font-weight:bold; color: var(--accent); }
+    nav a { color: var(--accent); text-decoration:none; font-weight:bold; margin-left: 1rem; }
+    nav a:hover { color: var(--accent-2); }
+
+    .products {
+      max-width: 1200px;
+      margin: 2rem auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      padding: 0 1rem;
+    }
+
+    .product-card {
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: transform 0.3s, box-shadow 0.3s, opacity 0.6s;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .product-card.visible { opacity:1; transform:translateY(0); }
+
+    .product-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+
+    .product-card img {
+      width: 100%;
+      max-height: 180px;
+      object-fit: cover;
+    }
+
+    .product-info { padding:1rem; flex:1; display:flex; flex-direction: column; justify-content: space-between; }
+    .product-info h3 { color: var(--accent-2); margin-bottom:0.5rem; }
+    .product-info p { color: var(--muted); flex:1; margin-bottom:1rem; }
+    .price { font-size:1.2rem; font-weight:bold; color: var(--accent-2); margin-bottom:0.5rem; }
+    .old-price { text-decoration:line-through; color: var(--muted); margin-right:10px; }
+    .new-price { color: var(--accent); font-weight:bold; }
+    .btn { padding:0.8rem; text-align:center; background: var(--accent); color: var(--text); text-decoration:none; border-radius:8px; font-weight:bold; transition:0.3s; }
+    .btn:hover { background: var(--btn-gradient); }
+
+    /* Opinie */
+    .reviews-section { background: var(--bg); padding: 2rem 0; }
+    .reviews-slider {
+      display: flex;
+      gap:1rem;
+      overflow-x:auto;
+      scroll-behavior: smooth;
+      padding:0 1rem;
+    }
+    .reviews-slider::-webkit-scrollbar { display:none; }
+    .review-card {
+      flex:0 0 250px;
+      background: var(--card);
+      border-radius: 12px;
+      padding:1rem;
+      box-shadow:0 4px 10px rgba(0,0,0,0.2);
+      text-align:center;
+      transition: transform 0.3s, opacity 0.6s;
+      opacity:0;
+      transform: translateY(20px);
+    }
+    .review-card.visible { opacity:1; transform:translateY(0); }
+    .review-card img { width:40px; height:40px; border-radius:50%; margin-bottom:0.5rem; }
+    .stars { color:#FFD700; margin-bottom:0.5rem; }
+
+    /* Liczniki/statystyki */
+    .stats { display:flex; justify-content:center; gap:2rem; margin:3rem 1rem; flex-wrap:wrap; text-align:center; }
+    .stat { font-size:1.2rem; font-weight:bold; color: var(--accent-2); }
+
+    footer { text-align:center; padding:1rem; background: var(--card); color: var(--muted); margin-top:2rem; }
+    footer a { color: var(--accent); text-decoration:none; margin:0 0.5rem; }
+    footer a:hover { color: var(--accent-2); }
+
+    @media(max-width:768px){
+      .products { grid-template-columns: 1fr; }
+      .reviews-slider { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">LeprzyTy</div>
+  <nav>
+    <a href="index.html#hero">Strona główna</a>
+
+  </nav>
+</header>
+
+<section class="products" id="products">
+  <div class="product-card">
+    <img src="TrikiPsychologiczne.jpg" alt="Triki Psychologiczne PDF">
+    <div class="product-info">
+      <h3>Triki Psychologiczne <strong>PDF</strong></h3>
+      <p>Praktyczny e-book z psychologicznymi trikami, które możesz wdrożyć od zaraz, aby poprawić relacje i produktywność.</p>
+      <div class="price">
+        <span class="old-price">19,99 zł</span>
+        <span class="new-price">9,99 zł</span>
+      </div>
+      <a href="https://luzakgazeta.gumroad.com/l/TrikiPsychologicznePDF" class="btn" target="_blank">Kup teraz</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <img src="TrikiPsychologiczne.jpg" alt="Triki Psychologiczne EPUB">
+    <div class="product-info">
+      <h3>Triki Psychologiczne <strong>EPUB</strong></h3>
+      <p>Praktyczny e-book z psychologicznymi trikami, które możesz wdrożyć od zaraz, aby poprawić relacje i produktywność.</p>
+      <div class="price">
+        <span class="old-price">19,99 zł</span>
+        <span class="new-price">9,99 zł</span>
+      </div>
+      <a href="https://luzakgazeta.gumroad.com/l/TrikiPsychologiczneEpup" class="btn" target="_blank">Kup teraz</a>
+    </div>
+  </div>
+  <div class="product-card">
+    <img src="TrikiPsychologiczne.jpg" alt="Triki Psychologiczne PDF i EPUB">
+    <div class="product-info">
+      <h3>Triki Psychologiczne <strong>PDF + EPUB</strong></h3>
+      <p>Pełny zestaw e-booków PDF i EPUB. Większa wartość, więcej trików do natychmiastowego zastosowania.</p>
+      <div class="price">
+        <span class="old-price">25,99 zł</span>
+        <span class="new-price">15,99 zł</span>
+      </div>
+      <a href="https://luzakgazeta.gumroad.com/l/TrikiPsychologicznePDFiEpup" class="btn" target="_blank">Kup teraz</a>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat">💻 Odwiedzający: <span class="counter" data-target="500">0</span></div>
+  <div class="stat">⭐ Ocena produktu: <span class="counter" data-target="4.8"></span>/5</div>
+  <div class="stat">📝 Opinie: <span class="counter" data-target="100">0</span></div>
+</section>
+
+<section class="reviews-section">
+  <div class="reviews-slider">
+ <!-- Opinia 1 -->
+    <div class="review" style="flex:0 0 200px; background:#D6B9FC; color:#e5e7eb; border-radius:12px; padding:1rem; text-align:center;">
+      <img src="https://i.pravatar.cc/60?img=13" alt="Użytkownik 1" style="border-radius:50%; margin-bottom:0.5rem;">
+      <div style="margin-bottom:0.5rem;">
+        ⭐⭐⭐⭐⭐
+      </div>
+      <p style="font-size:0.9rem;">Świetny e-book! Dużo praktycznych trików, które od razu można stosować.</p>
+    </div>
+
+    <!-- Opinia 2 -->
+    <div class="review" style="flex:0 0 200px; background:#D6B9FC; color:#e5e7eb; border-radius:12px; padding:1rem; text-align:center;">
+      <img src="https://i.pravatar.cc/60?img=14" alt="Użytkownik 2" style="border-radius:50%; margin-bottom:0.5rem;">
+      <div style="margin-bottom:0.5rem;">
+        ⭐⭐⭐⭐☆
+      </div>
+      <p style="font-size:0.9rem;">Bardzo praktyczne wskazówki, polecam każdemu kto chce lepiej rozumieć ludzi.</p>
+    </div>
+
+    <!-- Opinia 3 -->
+    <div class="review" style="flex:0 0 200px; background:#D6B9FC; color:#e5e7eb; border-radius:12px; padding:1rem; text-align:center;">
+      <img src="https://i.pravatar.cc/60?img=15" alt="Użytkownik 3" style="border-radius:50%; margin-bottom:0.5rem;">
+      <div style="margin-bottom:0.5rem;">
+        ⭐⭐⭐⭐⭐
+      </div>
+      <p style="font-size:0.9rem;">Prosto, ale skutecznie! Każdy tip jest na temat.</p>
+    </div>
+
+    <!-- Opinia 4 -->
+    <div class="review" style="flex:0 0 200px; background:#D6B9FC; color:#e5e7eb; border-radius:12px; padding:1rem; text-align:center;">
+      <img src="https://i.pravatar.cc/60?img=16" alt="Użytkownik 4" style="border-radius:50%; margin-bottom:0.5rem;">
+      <div style="margin-bottom:0.5rem;">
+        ⭐⭐⭐⭐☆
+      </div>
+      <p style="font-size:0.9rem;">Dobre porady, codziennie coś wdrażam i widzę efekty.</p>
+    </div>
+
+    <!-- Opinia 5 -->
+    <div class="review" style="flex:0 0 200px; background:#D6B9FC; color:#e5e7eb; border-radius:12px; padding:1rem; text-align:center;">
+      <img src="https://i.pravatar.cc/60?img=17" alt="Użytkownik 5" style="border-radius:50%; margin-bottom:0.5rem;">
+      <div style="margin-bottom:0.5rem;">
+        ⭐⭐⭐⭐⭐
+      </div>
+      <p style="font-size:0.9rem;">Polecam! Super prezent dla kogoś, kto zaczyna przygodę z rozwojem osobistym.</p>
+    </div>
+
+    <!-- Opinia 6 -->
+<div class="review" style="flex:0 0 200px; background:#D6B9FC; color:#e5e7eb; border-radius:12px; padding:1rem; text-align:center;">
+  <img src="https://i.pravatar.cc/60?img=18" alt="Użytkownik 6" style="border-radius:50%; margin-bottom:0.5rem;">
+  <div style="margin-bottom:0.5rem;">⭐⭐⭐⭐⭐</div>
+  <p style="font-size:0.9rem;">Bardzo wartościowe wskazówki, które działają w codziennym życiu.</p>
+</div>
+
+<!-- Opinia 7 -->
+<div class="review" style="flex:0 0 200px; background:#D6B9FC; color:#e5e7eb; border-radius:12px; padding:1rem; text-align:center;">
+  <img src="https://i.pravatar.cc/60?img=19" alt="Użytkownik 7" style="border-radius:50%; margin-bottom:0.5rem;">
+  <div style="margin-bottom:0.5rem;">⭐⭐⭐⭐⭐</div>
+  <p style="font-size:0.9rem;">Świetny e-book, naprawdę warty swojej ceny.</p>
+</div>
+
+<!-- Opinia 8 -->
+<div class="review" style="flex:0 0 200px; background:#D6B9FC; color:#e5e7eb; border-radius:12px; padding:1rem; text-align:center;">
+  <img src="https://i.pravatar.cc/60?img=20" alt="Użytkownik 8" style="border-radius:50%; margin-bottom:0.5rem;">
+  <div style="margin-bottom:0.5rem;">⭐⭐⭐⭐⭐</div>
+  <p style="font-size:0.9rem;">Praktyczne przykłady i proste wyjaśnienia – polecam każdemu.</p>
+</div>
+
+<!-- Opinia 9 -->
+<div class="review" style="flex:0 0 200px; background:#D6B9FC; color:#e5e7eb; border-radius:12px; padding:1rem; text-align:center;">
+  <img src="https://i.pravatar.cc/60?img=21" alt="Użytkownik 9" style="border-radius:50%; margin-bottom:0.5rem;">
+  <div style="margin-bottom:0.5rem;">⭐⭐⭐⭐⭐</div>
+  <p style="font-size:0.9rem;">Bardzo przydatne triki, które od razu można stosować w pracy i w domu.</p>
+</div>
+
+<!-- Opinia 10 -->
+<div class="review" style="flex:0 0 200px; background:#D6B9FC; color:#e5e7eb; border-radius:12px; padding:1rem; text-align:center;">
+  <img src="https://i.pravatar.cc/60?img=22" alt="Użytkownik 10" style="border-radius:50%; margin-bottom:0.5rem;">
+  <div style="margin-bottom:0.5rem;">⭐⭐⭐⭐⭐</div>
+  <p style="font-size:0.9rem;">Bardzo fajny e-book, każdy trik jest dobrze opisany.</p>
+</div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2025 LeprzyTy. Wszelkie prawa zastrzeżone.
+  <p></p> 
+     <a href="regulamin.html">Regulamin</a>
+    <a href="polityka-prywatnosci.html">Prywatność</a>
+    <a href="polityka-zwrotow.html">Zwroty</a>
+    <a href="https://form.typeform.com/to/VSWDH2Ti" target="_blank">Kontakt</a>
+    <a href="o-nas.html">O nas</a>
+</footer>
+
+
+<script>
+  // Scroll animations
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('.product-card, .review-card').forEach(el => observer.observe(el));
+
+  // Liczniki
+  const counters = document.querySelectorAll('.counter');
+  counters.forEach(counter => {
+    const updateCount = () => {
+      const target = parseFloat(counter.getAttribute('data-target'));
+      const count = parseFloat(counter.innerText);
+      const increment = target / 200;
+
+      if(count < target){
+        counter.innerText = (count + increment).toFixed(0);
+        setTimeout(updateCount, 20);
+      } else {
+        counter.innerText = target;
+      }
+    }
+    updateCount();
+  });
+</script>
+
+</body>
+</html>

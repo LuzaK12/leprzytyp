@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regulamin sklepu</title>
+  <style>
+    :root{
+      --primary: #50207A;   /* główny fiolet */
+      --soft: #D6B9FC;      /* jasny pastel */
+      --accent: #838CE5;    /* akcent niebiesko-fioletowy */
+      --bg: #ffffff;
+      --card: #fcfcff;
+      --text: #1f2937;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      max-width: 800px;
+      width: 100%;
+    }
+
+    h1 {
+      color: var(--primary);
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 10px;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .card-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 15px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .card-header::after {
+      content: '+';
+      position: absolute;
+      right: 20px;
+      font-size: 18px;
+      transition: transform 0.3s ease;
+    }
+
+    .card.active .card-header::after {
+      transform: rotate(45deg);
+    }
+
+    .card-content {
+      max-height: 0;
+      overflow: hidden;
+      padding: 0 15px;
+      background: var(--card);
+      transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+
+    .card.active .card-content {
+      padding: 15px;
+      max-height: 800px; 
+    }
+
+    p {
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 768px) {
+      body {padding: 15px;}
+      .card-header {font-size: 1rem;}
+    }
+  </style>
+</head>
+<body>
+
+  
+
+<div class="container">
+  <h1>Regulamin sklepu internetowego</h1>
+
+  <div class="card">
+    <div class="card-header">1. Informacje ogólne</div>
+    <div class="card-content">
+      <p>Właścicielem sklepu jest Mateusz N, kontakt: 
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=leprzyty@gmail.com" target="_blank">
+        leprzyty@gmail.com
+      </a></p>
+      <p>Regulamin określa zasady korzystania ze sklepu internetowego oraz sprzedaży produktów cyfrowych (e-booków).</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">2. Definicje</div>
+    <div class="card-content">
+      <p><b>Sklep</b> – serwis internetowy dostępny pod adresem [adres strony].</p>
+      <p><b>Klient</b> – osoba fizyczna lub firma dokonująca zakupu w Sklepie.</p>
+      <p><b>Produkt</b> – plik cyfrowy (np. e-book) dostępny w sprzedaży w Sklepie.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">3. Zasady korzystania</div>
+    <div class="card-content">
+      <p>Do korzystania ze Sklepu wymagane jest urządzenie z dostępem do internetu oraz aktywne konto e-mail.</p>
+      <p>Klient zobowiązuje się do korzystania ze Sklepu w sposób zgodny z prawem i niniejszym Regulaminem.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">4. Zawarcie umowy i płatności</div>
+    <div class="card-content">
+      <p>Umowa sprzedaży zostaje zawarta w momencie kliknięcia przez Klienta przycisku „Kupuję” na stronie produktu w Gumroad i dokonania płatności.</p>
+      <p>Płatność realizowana jest za pośrednictwem systemu płatności Gumroad (karta, PayPal lub inne dostępne opcje).</p>
+      <p>Po zaksięgowaniu płatności Klient otrzymuje automatycznie dostęp do Produktu w formie linku do pobrania.</p>
+      <p>Sprzedawca nie ma wglądu w dane płatnicze Klienta – wszystkie transakcje obsługuje Gumroad.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">5. Dostawa produktów cyfrowych</div>
+    <div class="card-content">
+      <p>Po zaksięgowaniu płatności Produkt zostaje dostarczony w formie linku do pobrania, wysłanego na adres e-mail Klienta.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">6. Prawo odstąpienia od umowy</div>
+    <div class="card-content">
+      <p>Klient, który pobierze zakupiony Produkt, traci prawo do odstąpienia od umowy zgodnie z art. 38 ustawy o prawach konsumenta.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">7. Reklamacje</div>
+    <div class="card-content">
+      <p>Reklamacje dotyczące zakupu należy zgłaszać drogą mailową na adres 
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=leprzyty@gmail.com" target="_blank">
+        leprzyty@gmail.com
+      </a>.</p>
+      <p>Reklamacja zostanie rozpatrzona w ciągu 14 dni od jej zgłoszenia.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">8. Odpowiedzialność</div>
+    <div class="card-content">
+      <p>Sprzedawca nie ponosi odpowiedzialności za brak możliwości korzystania z Produktu wynikający z niespełnienia wymagań technicznych po stronie Klienta.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">9. Prawa autorskie</div>
+    <div class="card-content">
+      <p>Wszystkie Produkty oferowane w Sklepie są chronione prawem autorskim. Zabronione jest ich dalsze kopiowanie, udostępnianie i rozpowszechnianie.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">10. Dane osobowe</div>
+    <div class="card-content">
+      <p>Dane osobowe Klientów przetwarzane są zgodnie z RODO wyłącznie w celu realizacji zamówień. Administratorem danych jest Mateusz N.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">11. Postanowienia końcowe</div>
+    <div class="card-content">
+      <p>Do spraw nieuregulowanych Regulaminem stosuje się przepisy prawa polskiego.</p>
+      <p>Sprzedawca zastrzega sobie prawo do zmiany Regulaminu. Aktualna wersja obowiązuje od dnia publikacji na stronie Sklepu.</p>
+    </div>
+    <p></p>
+  </div>
+  <p style="text-align:center; margin-bottom:20px;">
+  <a href="index.html" 
+     style="text-decoration:none; color:white; background:var(--primary); padding:10px 20px; border-radius:30px;">
+    Powrót do strony głównej
+  </a>
+</p>
+
+
+</div>
+
+<script>
+  const cards = document.querySelectorAll('.card');
+  cards.forEach(card => {
+    card.querySelector('.card-header').addEventListener('click', () => {
+      card.classList.toggle('active');
+    });
+  });
+</script>
+
+</body>
+</html>

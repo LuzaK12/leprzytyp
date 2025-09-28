@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Triki Psychologiczne — Strona główna</title>
+
+<!-- AOS (animacje on-scroll) -->
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<style>
+:root{
+  --primary: #50207A;
+  --soft: #D6B9FC;
+  --accent: #838CE5;
+  --bg: #ffffff;
+  --card: #fcfcff;
+  --text: #1f2937;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: Inter, Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color:var(--text);
+  line-height:1.45;
+}
+
+/* HEADER */
+header{
+  background: linear-gradient(90deg,var(--primary), var(--accent));
+  color: #fff;
+  padding:18px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:sticky;
+  top:0;
+  z-index:40;
+  box-shadow: 0 2px 10px rgba(80,32,122,0.12);
+}
+.logo { font-weight:700; font-size:1.15rem; letter-spacing:0.2px; }
+
+/* HERO */
+.hero {
+  position:relative;
+  height:70vh;
+  min-height:420px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding: 0 20px;
+  background: #000; /* czarne tło */
+}
+.hero-inner{
+  position:relative;
+  z-index:2;
+  max-width:1100px;
+  color:#fff;
+  padding: 40px 20px;
+}
+.hero h1{
+  margin:0 0 12px;
+  font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+  line-height:1.05;
+  font-weight:800;
+}
+.hero p{
+  margin:0 auto 18px;
+  max-width:820px;
+  opacity:0.95;
+}
+
+/* MAGNET BUTTON */
+.btn-magnet {
+  display:inline-block;
+  background:var(--soft);
+  color:var(--primary);
+  padding:12px 20px;
+  border-radius:10px;
+  font-weight:700;
+  text-decoration:none;
+  box-shadow: 0 6px 18px rgba(80,32,122,0.12);
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease, color .2s ease;
+  position:relative;
+  cursor:pointer;
+}
+.btn-magnet:hover { 
+  background:var(--accent); 
+  color:#fff; 
+  box-shadow: 0 10px 30px rgba(80,32,122,0.18);
+}
+
+/* SEKCJA: 3 tipy / features */
+.section { padding:54px 20px; max-width:1100px; margin:0 auto; }
+.h2 { text-align:center; color:var(--primary); margin-bottom:22px; font-size:1.45rem; }
+.features {
+  display:grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+  align-items:stretch;
+}
+.feature {
+  background:var(--card);
+  border-radius:12px;
+  padding:18px;
+  box-shadow: 0 6px 20px rgba(16,24,40,0.04);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.feature:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(16,24,40,0.08); }
+.feature h3{ margin:0 0 8px; color:var(--primary); }
+.feature p{ margin:0; color:#374151; }
+
+/* STATYSTYKI */
+.stats-wrap{ display:flex; justify-content:center; padding:18px; }
+.stats {
+  display:flex;
+  gap:18px;
+  background:linear-gradient(90deg, rgba(214,185,252,0.25), rgba(131,140,229,0.12));
+  padding:14px;
+  border-radius:12px;
+  align-items:center;
+  box-shadow: 0 8px 24px rgba(80,32,122,0.04);
+}
+.stat { text-align:center; padding:10px 18px; min-width:140px; }
+.stat .num { font-size:1.6rem; font-weight:800; color:var(--primary); }
+.stat .label { color:#374151; margin-top:6px; font-size:0.95rem; }
+
+/* OPINIE */
+.opinie { padding:56px 20px; background: #fff; }
+.opinie-inner { max-width:980px; margin:0 auto; display:flex; flex-direction:column; gap:12px; }
+.op-card {
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  background: linear-gradient(180deg,#fff,#fbfbff);
+  border-radius:12px;
+  padding:12px;
+  border:1px solid rgba(80,32,122,0.06);
+  box-shadow: 0 6px 20px rgba(16,24,40,0.03);
+}
+.op-card img{ width:56px; height:56px; border-radius:50%; object-fit:cover; flex-shrink:0; }
+.op-card .op-body { display:flex; flex-direction:column; }
+.op-card .op-name { font-weight:700; color:var(--primary); margin-bottom:4px; }
+.stars { color:var(--accent); font-weight:700; margin-bottom:6px; }
+.op-text { color:#374151; }
+
+/* FAQ akordeon */
+.faq { padding:40px 20px; max-width:980px; margin:0 auto 60px; }
+.faq .item {
+  background:#fff;
+  border-radius:10px;
+  padding:12px 14px;
+  margin-bottom:10px;
+  border:1px solid rgba(80,32,122,0.06);
+}
+.faq .q { display:flex; justify-content:space-between; align-items:center; gap:12px; cursor:pointer; }
+.faq .q h4{ margin:0; color:var(--primary); font-size:1rem;}
+.faq .a{ margin-top:10px; color:#444; display:none; }
+
+/* STICKY CTA */
+.cta-fixed{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  background:var(--primary);
+  color:#fff;
+  padding:12px 16px;
+  border-radius:10px;
+  font-weight:700;
+  z-index:90;
+  box-shadow: 0 10px 30px rgba(80,32,122,0.15);
+  text-decoration:none;
+}
+.cta-fixed:hover { background:var(--accent); }
+
+/* FOOTER */
+footer{ padding:26px 20px; text-align:center; background:#f3f4f6; color:#374151; }
+footer .links { margin-top:8px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap; }
+footer a{ color:var(--primary); text-decoration:none; font-weight:600; }
+
+/* Responsywność */
+@media (max-width:900px){
+  .hero { height:60vh; min-height:380px; }
+  .features { gap:12px; }
+  .stats { flex-direction:column; padding:12px; gap:8px; }
+  .stat { min-width:unset; }
+}
+
+.faq .chev {
+  font-weight: 700;
+  transition: transform 0.25s ease;
+}
+
+.faq .item.open .chev::after {
+  content: "-"; /* zamiast + */
+}
+
+hyvor-talk-comments {
+  max-width: 980px; /* dopasowuje szerokość do reszty sekcji */
+  margin: 0 auto;   /* centruje na stronie */
+  padding: 0 20px;  /* daje trochę odstępu od krawędzi */
+  display: block;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">LeprzyTy</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <video autoplay muted loop playsinline style="position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; z-index:1;">
+    <source src="LeprzyTy.mp4" type="video/mp4">
+    Twoja przeglądarka nie wspiera wideo.
+  </video>
+
+  <div class="hero-inner" style="position:relative; z-index:2; text-align:center; color:#fff;">
+    <h1>Praktyczne triki psychologiczne — działaj od zaraz</h1>
+    <a href="uwaga.html" class="btn-magnet">Wybierz format</a>
+  </div>
+</section>
+
+
+<!-- SEKCJA TIPY -->
+<section class="section" data-aos="fade-up">
+  <div class="h2">3 szybkie tipy</div>
+  <div class="features">
+    <div class="feature" data-aos="fade-up" data-aos-delay="60">
+      <h3>Efekt imienia</h3>
+      <p>W trakcie rozmowy używaj imienia rozmówcy – proste, a działa: buduje sympatię i zaufanie.</p>
+    </div>
+    <div class="feature" data-aos="fade-up" data-aos-delay="120">
+      <h3>Mikro-pauza</h3>
+      <p>Krótka pauza przed ważnym zdaniem — przyciąga uwagę i dodaje wagi temu, co mówisz.</p>
+    </div>
+    <div class="feature" data-aos="fade-up" data-aos-delay="180">
+      <h3>Lustro</h3>
+      <p>Delikatne naśladowanie gestów rozmówcy zwiększa poczucie sympatii i zrozumienia.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" data-aos="fade-up">
+  <h2 style="text-align:center; color:var(--primary); margin-bottom:12px;">Najczęstsze pytania</h2>
+
+  <div class="item">
+    <div class="q" role="button" aria-expanded="false">
+      <h4>W jakich formatach dostępny jest e-book?</h4>
+      <div class="chev">+</div>
+    </div>
+    <div class="a">
+      <p>E-book dostępny w PDF i ePub. Przed zakupem wybierasz format.</p>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="q" role="button" aria-expanded="false">
+      <h4>Czy znajdę w e-booku ćwiczenia do wdrożenia od razu?</h4>
+      <div class="chev">+</div>
+    </div>
+    <div class="a">
+      <p>Tak, w każdym rozdziale są praktyczne zadania i wskazówki, które pomogą Ci zacząć działać natychmiast.</p>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="q" role="button" aria-expanded="false">
+      <h4>Czy e-book nadaje się dla osób, które nigdy wcześniej nie pracowały nad nawykami?</h4>
+      <div class="chev">+</div>
+    </div>
+    <div class="a">
+      <p>Tak, treści są napisane prostym językiem i krok po kroku przeprowadzają przez proces budowania nawyków.</p>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="q" role="button" aria-expanded="false">
+      <h4>Czy mogę korzystać z e-booka na telefonie i komputerze?</h4>
+      <div class="chev">+</div>
+    </div>
+    <div class="a">
+      <p>Oczywiście. Wystarczy aplikacja obsługująca wybrany format, np. Adobe Reader (PDF) albo Apple Books/Kindle (ePub).</p>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="q" role="button" aria-expanded="false">
+      <h4>Ile czasu zajmie mi przejście przez cały e-book?</h4>
+      <div class="chev">+</div>
+    </div>
+    <div class="a">
+      <p>To zależy od Ciebie – możesz przeczytać całość w kilka dni albo pracować nad każdym rozdziałem stopniowo. Najlepiej działa codzienne wdrażanie małych kroków.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Hyvor Talk Comments -->
+<script async src="https://talk.hyvor.com/embed/embed.js" type="module"></script>
+<hyvor-talk-comments
+    website-id="14200"
+    page-id=""
+    lang="pl"
+></hyvor-talk-comments>
+
+
+  
+
+</section>
+<!-- STICKY CTA -->
+<a class="cta-fixed" href="uwaga.html">Wybierz format — kup</a>
+
+<!-- FOOTER -->
+<footer>
+  <div>© 2025 LeprzyTy. Wszelkie prawa zastrzeżone.</div>
+  <div class="links" style="margin-top:10px;">
+    <a href="regulamin.html">Regulamin</a>
+    <a href="polityka-prywatnosci.html">Polityka prywatności</a>
+    <a href="polityka-zwrotow.html">Polityka zwrotów</a>
+    <a href="o-nas.html">O nas</a>
+    <a href="kontakt.html">Kontakt</a>
+  </div>
+</footer>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({ once:true, duration:800 });
+
+// FAQ toggle z animacją strzałki
+document.querySelectorAll('.faq .item').forEach(item => {
+  const q = item.querySelector('.q');
+  const a = item.querySelector('.a');
+  q.addEventListener('click', () => {
+    const isOpen = item.classList.toggle('open');
+    a.style.display = isOpen ? 'block' : 'none';
+  });
+});
+
+// MAGNET EFFECT
+const magnetBtn = document.querySelector('.btn-magnet');
+const padding = 100;
+const strength = 2;
+document.addEventListener('mousemove', e => {
+  const rect = magnetBtn.getBoundingClientRect();
+  const centerX = rect.left + rect.width/2;
+  const centerY = rect.top + rect.height/2;
+  const distX = Math.abs(centerX - e.clientX);
+  const distY = Math.abs(centerY - e.clientY);
+  if(distX < rect.width/2 + padding && distY < rect.height/2 + padding){
+    const offsetX = (e.clientX - centerX)/strength;
+    const offsetY = (e.clientY - centerY)/strength;
+    magnetBtn.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0)`;
+  } else {
+    magnetBtn.style.transform = `translate3d(0,0,0)`;
+  }
+});
+</script>
+
+</body>
+</html>

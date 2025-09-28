@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Polityka zwrotów</title>
+  <style>
+    :root{
+      --primary: #50207A;   /* główny fiolet */
+      --soft: #D6B9FC;      /* jasny pastel */
+      --accent: #838CE5;    /* akcent niebiesko-fioletowy */
+      --bg: #ffffff;
+      --card: #fcfcff;
+      --text: #1f2937;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      max-width: 800px;
+      width: 100%;
+    }
+
+    h1 {
+      color: var(--primary);
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 10px;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .card-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 15px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .card-header::after {
+      content: '+';
+      position: absolute;
+      right: 20px;
+      font-size: 18px;
+      transition: transform 0.3s ease;
+    }
+
+    .card.active .card-header::after {
+      transform: rotate(45deg);
+    }
+
+    .card-content {
+      max-height: 0;
+      overflow: hidden;
+      padding: 0 15px;
+      background: var(--card);
+      transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+
+    .card.active .card-content {
+      padding: 15px;
+      max-height: 600px; 
+    }
+
+    p {
+      margin-bottom: 10px;
+    }
+
+    .back-home-container {
+      text-align: center;
+      margin: 30px 0;
+    }
+
+    .back-home {
+      display: inline-block;
+      padding: 12px 20px;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 12px;
+      font-weight: 500;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .back-home:hover {
+      background: var(--accent);
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 768px) {
+      body {padding: 15px;}
+      .card-header {font-size: 1rem;}
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <h1>Polityka zwrotów</h1>
+
+  <div class="card">
+    <div class="card-header">1. Zakres polityki</div>
+    <div class="card-content">
+      <p>Polityka zwrotów dotyczy wszystkich produktów cyfrowych sprzedawanych w naszym sklepie, takich jak e-booki.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">2. Prawo odstąpienia</div>
+    <div class="card-content">
+      <p>Zgodnie z przepisami prawa, produkty cyfrowe po pobraniu nie podlegają zwrotowi. W momencie pobrania pliku klient traci prawo do odstąpienia od umowy.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">3. Warunki zwrotu</div>
+    <div class="card-content">
+      <p>Zwroty możliwe są tylko w przypadku błędu technicznego lub niezgodności produktu z opisem. W takich sytuacjach prosimy o kontakt pod adresem: 
+         <a href="https://mail.google.com/mail/?view=cm&fs=1&to=leprzyty@gmail.com" target="_blank">
+        leprzyty@gmail.com.
+      </p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">4. Procedura zgłoszenia</div>
+    <div class="card-content">
+      <p>Aby zgłosić problem z produktem, klient powinien wysłać wiadomość e-mail z opisem problemu i numerem zamówienia. Po zweryfikowaniu zgłoszenia udostępnimy poprawny plik lub wskażemy rozwiązanie.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">5. Czas reakcji</div>
+    <div class="card-content">
+      <p>Reklamacje i zgłoszenia rozpatrywane są w ciągu 14 dni roboczych od otrzymania wiadomości.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">6. Wyjątki</div>
+    <div class="card-content">
+      <p>Jeśli plik jest uszkodzony lub link do pobrania nie działa, klient ma prawo otrzymać nowy działający plik.</p>
+    </div>
+  </div>
+
+  <!-- Przyciski powrotu na dole -->
+  <div class="back-home-container">
+    <a href="index.html" class="back-home">Powrót do strony głównej</a>
+  </div>
+</div>
+
+<script>
+  const cards = document.querySelectorAll('.card');
+  cards.forEach(card => {
+    card.querySelector('.card-header').addEventListener('click', () => {
+      card.classList.toggle('active');
+    });
+  });
+</script>
+
+</body>
+</html>

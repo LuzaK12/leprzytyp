@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Triki Psychologiczne — Kontakt</title>
+
+<!-- AOS (animacje on-scroll) -->
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<style>
+:root{
+  --primary: #50207A;
+  --soft: #D6B9FC;
+  --accent: #838CE5;
+  --bg: #ffffff;
+  --text: #1f2937;
+}
+
+/* GLOBAL */
+*{box-sizing:border-box}
+body{margin:0; font-family:Inter, Roboto, Arial, sans-serif; background:var(--bg); color:var(--text);}
+h2{margin-bottom:16px;}
+a{text-decoration:none;}
+
+/* HEADER */
+header{
+  background: linear-gradient(90deg,var(--primary), var(--accent));
+  color: #fff;
+  padding:18px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:sticky;
+  top:0;
+  z-index:40;
+  box-shadow: 0 2px 10px rgba(80,32,122,0.12);
+}
+.logo { font-weight:700; font-size:1.15rem; letter-spacing:0.2px; }
+
+/* CONTACT SECTION */
+.contact-section{
+  max-width:700px;
+  margin:60px auto 40px;
+  padding:20px;
+  text-align:center;
+  background:#ffffff;
+  border:2px solid #ffffff00;
+  border-radius:12px;
+}
+.contact-section a{
+  display:inline-block;
+  margin:10px 0;
+  color:var(--primary);
+  font-weight:700;
+  border:5px solid #ffffff00;
+  border-radius:80px;
+  padding:10px 18px;
+  background:var(--soft);
+  transition: all .2s ease;
+}
+.contact-section a:hover{
+  background:var(--accent);
+  color:#ffffff;
+  border-color:var(--accent);
+}
+
+/* FAQ SECTION */
+.faq{
+  max-width:980px;
+  margin:0 auto 60px;
+  padding:0 20px;
+}
+.faq .item{
+  background:#fff;
+  border-radius:10px;
+  padding:12px 14px;
+  margin-bottom:10px;
+  border:1px solid rgba(80,32,122,0.06);
+}
+.faq .q{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  cursor:pointer;
+}
+.faq .q h4{margin:0; color:var(--primary); font-size:1rem;}
+.faq .a{margin-top:10px; color:#444; display:none;}
+.faq .chev{font-weight:700; transition: transform 0.25s ease;}
+.faq .item.open .chev::after{content:"-";}
+
+/* FOOTER */
+footer{ padding:26px 20px; text-align:center; background:#f3f4f6; color:#374151; }
+footer .links { margin-top:8px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap; }
+footer a{ color:var(--primary); text-decoration:none; font-weight:600; }
+
+.back-home {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.back-home a {
+  display: inline-block;
+  color: var(--primary);
+  font-weight: 700;
+  border: 5px solid #ffffff00;
+  border-radius: 80px;
+  padding: 10px 18px;
+  background: var(--soft);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.back-home a:hover {
+  background: #838CE5;
+  color: #fff;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">LeprzyTy</div>
+</header>
+
+<div class="back-home">
+  <a href="index.html">Powrót do strony głównej</a>
+</div>
+
+
+<!-- CONTACT -->
+<section class="contact-section" data-aos="fade-up">
+    <h2>Kontakt</h2>
+    <p>Masz pytania? Napisz do nas maila lub wypełnij formularz online.</p>
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=leprzyty@gmail.com" target="_blank">Napisz maila</a>
+    <a href="https://form.typeform.com/to/VSWDH2Ti?typeform-source=leprzyty.netlify.app" target="_blank">Wypełnij formularz</a>
+</section>
+
+<!-- FAQ -->
+<section class="faq" data-aos="fade-up">
+  <h2 style="text-align:center; color:var(--primary); margin-bottom:12px;">Najczęstsze pytania</h2>
+
+  <div class="item">
+    <div class="q" role="button" aria-expanded="false">
+      <h4>W jakich formatach dostępny jest e-book?</h4>
+      <div class="chev">+</div>
+    </div>
+    <div class="a">
+      <p>E-book dostępny w PDF i ePub. Przed zakupem wybierasz format.</p>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="q" role="button" aria-expanded="false">
+      <h4>Czy znajdę w e-booku ćwiczenia do wdrożenia od razu?</h4>
+      <div class="chev">+</div>
+    </div>
+    <div class="a">
+      <p>Tak, w każdym rozdziale są praktyczne zadania i wskazówki, które pomogą Ci zacząć działać natychmiast.</p>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="q" role="button" aria-expanded="false">
+      <h4>Czy e-book nadaje się dla osób, które nigdy wcześniej nie pracowały nad nawykami?</h4>
+      <div class="chev">+</div>
+    </div>
+    <div class="a">
+      <p>Tak, treści są napisane prostym językiem i krok po kroku przeprowadzają przez proces budowania nawyków.</p>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="q" role="button" aria-expanded="false">
+      <h4>Czy mogę korzystać z e-booka na telefonie i komputerze?</h4>
+      <div class="chev">+</div>
+    </div>
+    <div class="a">
+      <p>Oczywiście. Wystarczy aplikacja obsługująca wybrany format, np. Adobe Reader (PDF) albo Apple Books/Kindle (ePub).</p>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="q" role="button" aria-expanded="false">
+      <h4>Ile czasu zajmie mi przejście przez cały e-book?</h4>
+      <div class="chev">+</div>
+    </div>
+    <div class="a">
+      <p>To zależy od Ciebie – możesz przeczytać całość w kilka dni albo pracować nad każdym rozdziałem stopniowo. Najlepiej działa codzienne wdrażanie małych kroków.</p>
+    </div>
+  </div>
+</section>
+<!-- FOOTER -->
+<footer>
+  <div>© 2025 LeprzyTy. Wszelkie prawa zastrzeżone.</div>
+  <div class="links">
+    <a href="regulamin.html">Regulamin</a>
+    <a href="polityka-prywatnosci.html">Polityka prywatności</a>
+    <a href="polityka-zwrotow.html">Polityka zwrotów</a>
+    <a href="o-nas.html">O nas</a>
+    </div>
+</footer>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({ once:true, duration:800 });
+
+// FAQ toggle
+document.querySelectorAll('.faq .item').forEach(item => {
+  const q = item.querySelector('.q');
+  const a = item.querySelector('.a');
+  q.addEventListener('click', () => {
+    const isOpen = item.classList.toggle('open');
+    a.style.display = isOpen ? 'block' : 'none';
+  });
+});
+</script>
+
+</body>
+</html>
